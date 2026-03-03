@@ -1,0 +1,3389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML & CSS Interview Questions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --border: #2a2a2a;
+    --accent: #e8c547;
+    --accent2: #e85447;
+    --text: #e8e8e8;
+    --muted: #888;
+    --html-color: #e34c26;
+    --css-color: #264de4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -10%;
+    width: 50%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(232,197,71,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 50%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(38,77,228,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-tags {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tag {
+    padding: 0.3rem 1rem;
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .tag-html { background: rgba(227,76,38,0.15); color: var(--html-color); border: 1px solid rgba(227,76,38,0.3); }
+  .tag-css  { background: rgba(38,77,228,0.15); color: #6b8cff; border: 1px solid rgba(38,77,228,0.3); }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--accent) 0%, #fff 60%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* Filter Bar */
+  .filter-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .filter-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-right: 0.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.35rem 1rem;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(232,197,71,0.05);
+  }
+
+  .filter-btn.active { font-weight: 500; }
+
+  /* Search */
+  .search-wrap {
+    margin-left: auto;
+  }
+
+  .search-input {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.35rem 1rem;
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    width: 220px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus { border-color: var(--accent); }
+  .search-input::placeholder { color: var(--muted); }
+
+  /* Main Layout */
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section-badge {
+    margin-left: auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .badge-html { background: rgba(227,76,38,0.12); color: var(--html-color); }
+  .badge-css  { background: rgba(38,77,228,0.12); color: #6b8cff; }
+  .badge-both { background: rgba(232,197,71,0.12); color: var(--accent); }
+
+  /* Question Cards */
+  .qa-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .qa-item:hover { border-color: #3a3a3a; }
+
+  .qa-item.html-q { border-left: 3px solid rgba(227,76,38,0.5); }
+  .qa-item.css-q  { border-left: 3px solid rgba(38,77,228,0.5); }
+
+  .qa-question {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .q-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    padding-top: 0.15rem;
+    min-width: 28px;
+    flex-shrink: 0;
+  }
+
+  .q-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    flex: 1;
+    line-height: 1.5;
+  }
+
+  .q-toggle {
+    font-size: 1rem;
+    color: var(--muted);
+    transition: transform 0.25s, color 0.2s;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .qa-item.open .q-toggle {
+    transform: rotate(45deg);
+    color: var(--accent);
+  }
+
+  .qa-answer {
+    display: none;
+    padding: 0 1.25rem 1.25rem 3.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .qa-item.open .qa-answer { display: block; }
+
+  .qa-answer p {
+    font-size: 0.875rem;
+    color: #ccc;
+    line-height: 1.7;
+    margin-top: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .qa-answer code {
+    display: block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1rem 1.25rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: #adf;
+    white-space: pre;
+    overflow-x: auto;
+    margin: 0.75rem 0;
+    line-height: 1.6;
+  }
+
+  .qa-answer ul, .qa-answer ol {
+    padding-left: 1.25rem;
+    font-size: 0.875rem;
+    color: #ccc;
+    line-height: 1.8;
+    margin: 0.5rem 0;
+  }
+
+  .qa-answer li { margin-bottom: 0.25rem; }
+
+  .highlight { color: var(--accent); font-weight: 500; }
+  .tag-inline {
+    display: inline;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.05rem 0.4rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: #adf;
+  }
+
+  /* Difficulty badges */
+  .diff {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+  .diff-easy   { background: rgba(80,200,120,0.12); color: #50c878; }
+  .diff-medium { background: rgba(232,197,71,0.12); color: var(--accent); }
+  .diff-hard   { background: rgba(232,84,71,0.12);  color: var(--accent2); }
+
+  /* Hidden for filtering */
+  .qa-item.hidden { display: none; }
+
+  /* Progress */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.1s;
+    z-index: 9999;
+  }
+
+  /* Answered tracker */
+  .qa-item.answered .q-num { color: #50c878; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  @media (max-width: 600px) {
+    .filter-bar { gap: 0.5rem; }
+    .search-wrap { width: 100%; }
+    .search-input { width: 100%; }
+    .stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header>
+  <div class="header-tags">
+    <span class="tag tag-html">HTML5</span>
+    <span class="tag tag-css">CSS3</span>
+  </div>
+  <h1>Interview Questions</h1>
+  <p class="subtitle">Master the fundamentals · Ace your frontend interview</p>
+  <div class="stats">
+    <div class="stat"><span class="stat-num" id="totalCount">110</span><span class="stat-label">Questions</span></div>
+    <div class="stat"><span class="stat-num" id="answeredCount">0</span><span class="stat-label">Viewed</span></div>
+    <div class="stat"><span class="stat-num">10</span><span class="stat-label">Categories</span></div>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="html">HTML</button>
+  <button class="filter-btn" data-filter="css">CSS</button>
+  <button class="filter-btn" data-filter="easy">Easy</button>
+  <button class="filter-btn" data-filter="medium">Medium</button>
+  <button class="filter-btn" data-filter="hard">Hard</button>
+  <div class="search-wrap">
+    <input type="text" class="search-input" placeholder="Search questions..." id="searchInput">
+  </div>
+</div>
+
+<div class="container" id="mainContainer">
+
+<!-- ===================== SECTION 1: HTML BASICS ===================== -->
+<div class="section" data-section="html">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">HTML Fundamentals</h2>
+    <span class="section-badge badge-html">HTML</span>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">01.</span>
+      <span class="q-text">What does HTML stand for and what is its purpose?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">HTML</span> stands for <span class="highlight">HyperText Markup Language</span>. It is the standard markup language used to create the structure and content of web pages. HTML uses elements (tags) to define the structure of content, such as headings, paragraphs, links, images, and other elements.</p>
+      <ul>
+        <li><strong>HyperText</strong> — text containing links to other texts/pages</li>
+        <li><strong>Markup</strong> — annotates text with semantic meaning</li>
+        <li><strong>Language</strong> — a standardized system of communication</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">02.</span>
+      <span class="q-text">What is the difference between HTML elements and HTML tags?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>A <span class="highlight">tag</span> is the actual markup syntax surrounded by angle brackets, e.g., <code class="tag-inline">&lt;p&gt;</code>. An <span class="highlight">element</span> refers to the complete structure: the opening tag, content, and closing tag together.</p>
+      <code>&lt;p&gt;This is a paragraph element.&lt;/p&gt;
+<!-- Tag = <p> or </p> | Element = the entire above --></code>
+      <p>Some elements are <em>void</em> (self-closing) and have no closing tag: <code class="tag-inline">&lt;br&gt;</code>, <code class="tag-inline">&lt;img&gt;</code>, <code class="tag-inline">&lt;input&gt;</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">03.</span>
+      <span class="q-text">What is the DOCTYPE declaration and why is it important?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <span class="highlight">DOCTYPE</span> declaration tells the browser which version of HTML the document is using. Without it, browsers may render pages in "quirks mode," mimicking old buggy behavior.</p>
+      <code>&lt;!DOCTYPE html&gt;  &lt;!-- HTML5 declaration --&gt;</code>
+      <p>In HTML5, the DOCTYPE is simply <code class="tag-inline">&lt;!DOCTYPE html&gt;</code> — far simpler than the lengthy HTML4 DOCTYPE strings. It must be the very first line of an HTML document.</p>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">04.</span>
+      <span class="q-text">What is the difference between block-level and inline elements?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">Block-level elements</span> start on a new line and take up the full width available. <span class="highlight">Inline elements</span> only take up as much width as their content requires and do not force a line break.</p>
+      <code>Block: &lt;div&gt;, &lt;p&gt;, &lt;h1-h6&gt;, &lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;, &lt;section&gt;, &lt;article&gt;
+
+Inline: &lt;span&gt;, &lt;a&gt;, &lt;strong&gt;, &lt;em&gt;, &lt;img&gt;, &lt;input&gt;, &lt;label&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">05.</span>
+      <span class="q-text">What are semantic HTML elements and why should you use them?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Semantic elements clearly describe their meaning/role both to the browser and the developer. They improve <span class="highlight">accessibility</span>, <span class="highlight">SEO</span>, and code readability.</p>
+      <code>&lt;!-- Non-semantic --&gt;
+&lt;div id="nav"&gt;&lt;/div&gt;
+&lt;div class="article"&gt;&lt;/div&gt;
+
+&lt;!-- Semantic --&gt;
+&lt;nav&gt;&lt;/nav&gt;
+&lt;article&gt;&lt;/article&gt;</code>
+      <p>Key semantic elements: <code class="tag-inline">&lt;header&gt;</code>, <code class="tag-inline">&lt;nav&gt;</code>, <code class="tag-inline">&lt;main&gt;</code>, <code class="tag-inline">&lt;section&gt;</code>, <code class="tag-inline">&lt;article&gt;</code>, <code class="tag-inline">&lt;aside&gt;</code>, <code class="tag-inline">&lt;footer&gt;</code>, <code class="tag-inline">&lt;figure&gt;</code>, <code class="tag-inline">&lt;figcaption&gt;</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">06.</span>
+      <span class="q-text">What is the difference between &lt;div&gt; and &lt;span&gt;?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">&lt;div&gt;</code> is a <span class="highlight">block-level</span> generic container — it creates a new block formatting context and stretches full width. <code class="tag-inline">&lt;span&gt;</code> is an <span class="highlight">inline</span> generic container — it wraps inline content without breaking flow.</p>
+      <code>&lt;div style="background:blue;"&gt;Block container&lt;/div&gt;
+
+&lt;p&gt;This has a &lt;span style="color:red;"&gt;red word&lt;/span&gt; inline.&lt;/p&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">07.</span>
+      <span class="q-text">What are HTML attributes? Give examples of global attributes.</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Attributes provide <span class="highlight">additional information</span> about elements and are placed inside the opening tag as name-value pairs.</p>
+      <code>&lt;img src="photo.jpg" alt="A photo" id="hero" class="rounded"&gt;</code>
+      <p>Common <span class="highlight">global attributes</span> (available on any element):</p>
+      <ul>
+        <li><code class="tag-inline">id</code> — unique identifier</li>
+        <li><code class="tag-inline">class</code> — one or more class names</li>
+        <li><code class="tag-inline">style</code> — inline CSS</li>
+        <li><code class="tag-inline">title</code> — tooltip text</li>
+        <li><code class="tag-inline">data-*</code> — custom data attributes</li>
+        <li><code class="tag-inline">hidden</code> — hides element</li>
+        <li><code class="tag-inline">tabindex</code> — keyboard focus order</li>
+        <li><code class="tag-inline">lang</code> — language of element content</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">08.</span>
+      <span class="q-text">What is the difference between &lt;strong&gt; and &lt;b&gt;, and &lt;em&gt; and &lt;i&gt;?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">&lt;strong&gt;</code> conveys <span class="highlight">semantic importance</span> — screen readers announce it with strong emphasis. <code class="tag-inline">&lt;b&gt;</code> is purely presentational bold with no semantic weight.</p>
+      <p>Similarly, <code class="tag-inline">&lt;em&gt;</code> conveys <span class="highlight">stress emphasis</span> (changes the meaning of a sentence) while <code class="tag-inline">&lt;i&gt;</code> is just italic styling (used for technical terms, foreign words, etc.).</p>
+      <code>&lt;strong&gt;Warning:&lt;/strong&gt; Do not click this button.
+&lt;b&gt;Bold for styling only&lt;/b&gt;
+
+&lt;em&gt;I&lt;/em&gt; never said he stole money. (vs different emphasis)
+&lt;i&gt;Homo sapiens&lt;/i&gt; (scientific name styling)</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">09.</span>
+      <span class="q-text">What is the difference between &lt;link&gt; and &lt;a&gt; tags?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">&lt;link&gt;</code> is used in the <code class="tag-inline">&lt;head&gt;</code> to link external resources (stylesheets, favicons) to the document — it is a <em>document-level</em> relationship. <code class="tag-inline">&lt;a&gt;</code> creates <span class="highlight">hyperlinks</span> in the page body that users can click to navigate.</p>
+      <code>&lt;!-- In &lt;head&gt; --&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;link rel="icon" href="favicon.ico"&gt;
+
+&lt;!-- In &lt;body&gt; --&gt;
+&lt;a href="https://example.com" target="_blank"&gt;Visit site&lt;/a&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">10.</span>
+      <span class="q-text">What are data-* attributes and when would you use them?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">Custom data attributes</span> allow you to embed private data in HTML elements without using non-standard attributes or extra DOM properties. They are prefixed with <code class="tag-inline">data-</code>.</p>
+      <code>&lt;button data-user-id="42" data-role="admin" id="btn"&gt;Delete&lt;/button&gt;
+
+&lt;script&gt;
+  const btn = document.getElementById('btn');
+  console.log(btn.dataset.userId); // "42"
+  console.log(btn.dataset.role);   // "admin"
+&lt;/script&gt;</code>
+      <p>Use cases: storing configuration for JavaScript, attaching IDs for AJAX calls, tooltip content, animation parameters, test selectors.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 2: HTML FORMS ===================== -->
+<div class="section" data-section="html">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">HTML Forms & Input</h2>
+    <span class="section-badge badge-html">HTML</span>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">11.</span>
+      <span class="q-text">What is the difference between GET and POST methods in HTML forms?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">GET</span> appends form data to the URL as query strings — suitable for non-sensitive searches. <span class="highlight">POST</span> sends data in the request body — used for sensitive data, file uploads, or data modification.</p>
+      <code>&lt;!-- GET: data visible in URL --&gt;
+&lt;form method="GET" action="/search"&gt;
+  &lt;input name="q" type="text"&gt;
+&lt;/form&gt;
+&lt;!-- submits to: /search?q=value --&gt;
+
+&lt;!-- POST: data in request body --&gt;
+&lt;form method="POST" action="/login"&gt;
+  &lt;input name="password" type="password"&gt;
+&lt;/form&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">12.</span>
+      <span class="q-text">What are all the HTML5 input types?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>HTML5 introduced many new <code class="tag-inline">type</code> values for <code class="tag-inline">&lt;input&gt;</code>:</p>
+      <code>text, password, email, number, tel, url, search
+date, time, datetime-local, month, week
+range, color, file, checkbox, radio
+submit, reset, button, image, hidden</code>
+      <p>These provide native UI controls, built-in validation, and better mobile keyboards (e.g., <code class="tag-inline">type="email"</code> shows @ keyboard on mobile).</p>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">13.</span>
+      <span class="q-text">What is the purpose of the &lt;label&gt; element and how should it be used?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <code class="tag-inline">&lt;label&gt;</code> element associates a text description with a form control, improving <span class="highlight">accessibility</span> and usability (clicking the label focuses the input).</p>
+      <code>&lt;!-- Method 1: for/id pairing --&gt;
+&lt;label for="email"&gt;Email address&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;
+
+&lt;!-- Method 2: wrapping --&gt;
+&lt;label&gt;
+  Email address
+  &lt;input type="email" name="email"&gt;
+&lt;/label&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">14.</span>
+      <span class="q-text">What HTML attributes are used for form validation?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>HTML5 provides built-in client-side validation through attributes:</p>
+      <code>&lt;input type="email"
+       required
+       minlength="5"
+       maxlength="100"
+       pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+       placeholder="you@example.com"&gt;
+
+&lt;input type="number" min="1" max="10" step="1"&gt;</code>
+      <ul>
+        <li><code class="tag-inline">required</code> — field must be filled</li>
+        <li><code class="tag-inline">pattern</code> — regex pattern to match</li>
+        <li><code class="tag-inline">min</code>/<code class="tag-inline">max</code> — numeric/date range</li>
+        <li><code class="tag-inline">minlength</code>/<code class="tag-inline">maxlength</code> — string length</li>
+        <li><code class="tag-inline">type</code> — built-in format validation (email, url)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">15.</span>
+      <span class="q-text">What is the enctype attribute and when would you use multipart/form-data?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">enctype</code> specifies how form data is encoded when submitted. It has three values:</p>
+      <ul>
+        <li><code class="tag-inline">application/x-www-form-urlencoded</code> (default) — key=value pairs, spaces become +</li>
+        <li><code class="tag-inline">multipart/form-data</code> — required when uploading files</li>
+        <li><code class="tag-inline">text/plain</code> — for debugging, rarely used</li>
+      </ul>
+      <code>&lt;form method="POST" enctype="multipart/form-data"&gt;
+  &lt;input type="file" name="avatar"&gt;
+  &lt;button type="submit"&gt;Upload&lt;/button&gt;
+&lt;/form&gt;</code>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 3: HTML5 FEATURES ===================== -->
+<div class="section" data-section="html">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">HTML5 Features & APIs</h2>
+    <span class="section-badge badge-html">HTML</span>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">16.</span>
+      <span class="q-text">What is the &lt;canvas&gt; element and how does it differ from &lt;svg&gt;?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">&lt;canvas&gt;</code> provides a pixel-based drawing surface via JavaScript API. <code class="tag-inline">&lt;svg&gt;</code> is vector-based XML markup for scalable graphics.</p>
+      <ul>
+        <li><strong>Canvas:</strong> raster/pixel, drawn with JS, no DOM for drawn shapes, great for games/image manipulation</li>
+        <li><strong>SVG:</strong> vector, scalable, each shape is a DOM element (styleable with CSS, interactive with JS), better for icons/charts</li>
+      </ul>
+      <code>&lt;canvas id="myCanvas" width="300" height="150"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+  const ctx = document.getElementById('myCanvas').getContext('2d');
+  ctx.fillRect(10, 10, 100, 80);
+&lt;/script&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">17.</span>
+      <span class="q-text">What are HTML Web Storage APIs (localStorage vs sessionStorage)?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Both are key-value stores in the browser:</p>
+      <ul>
+        <li><span class="highlight">localStorage</span> — persists until explicitly cleared; shared across all tabs of same origin</li>
+        <li><span class="highlight">sessionStorage</span> — cleared when the browser tab/window is closed; not shared between tabs</li>
+      </ul>
+      <code>localStorage.setItem('theme', 'dark');
+const theme = localStorage.getItem('theme');
+localStorage.removeItem('theme');
+
+// Both ~5MB, synchronous, strings only
+// Use JSON.stringify/parse for objects
+localStorage.setItem('user', JSON.stringify({name: 'Ali'}));</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">18.</span>
+      <span class="q-text">What are Web Workers and how do they improve performance?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Web Workers run JavaScript in <span class="highlight">background threads</span>, separate from the main UI thread. This prevents heavy computation from blocking the UI (freezing the page).</p>
+      <code>// main.js
+const worker = new Worker('worker.js');
+worker.postMessage({ task: 'compute', data: bigArray });
+worker.onmessage = (e) => console.log('Result:', e.data);
+
+// worker.js
+self.onmessage = (e) => {
+  const result = heavyComputation(e.data);
+  self.postMessage(result);
+};</code>
+      <p>Workers cannot access the DOM. Communication is via <code class="tag-inline">postMessage()</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">19.</span>
+      <span class="q-text">What is the purpose of the &lt;meta&gt; viewport tag?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The viewport meta tag controls how a page is displayed on mobile devices. Without it, mobile browsers zoom out to show the full desktop layout.</p>
+      <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>
+      <ul>
+        <li><code class="tag-inline">width=device-width</code> — sets viewport width to device screen width</li>
+        <li><code class="tag-inline">initial-scale=1.0</code> — sets initial zoom level to 100%</li>
+        <li><code class="tag-inline">maximum-scale</code>, <code class="tag-inline">user-scalable=no</code> — control zoom (avoid <code class="tag-inline">user-scalable=no</code> for accessibility)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">20.</span>
+      <span class="q-text">What is the difference between &lt;script&gt;, &lt;script async&gt;, and &lt;script defer&gt;?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>These attributes control when scripts are fetched and executed relative to HTML parsing:</p>
+      <ul>
+        <li><span class="highlight">Normal</span> <code class="tag-inline">&lt;script&gt;</code> — blocks HTML parsing while fetching AND executing</li>
+        <li><span class="highlight">async</span> — fetches in parallel with parsing, executes immediately when downloaded (may block parsing briefly), order not guaranteed</li>
+        <li><span class="highlight">defer</span> — fetches in parallel with parsing, executes after parsing is complete, in document order</li>
+      </ul>
+      <code>&lt;script src="app.js"&gt;&lt;/script&gt;          &lt;!-- blocks --&gt;
+&lt;script src="analytics.js" async&gt;&lt;/script&gt;  &lt;!-- parallel, unordered --&gt;
+&lt;script src="main.js" defer&gt;&lt;/script&gt;       &lt;!-- parallel, ordered --&gt;</code>
+      <p>Best practice: use <code class="tag-inline">defer</code> for most scripts, <code class="tag-inline">async</code> for independent scripts like analytics.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 4: ACCESSIBILITY ===================== -->
+<div class="section" data-section="html">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Accessibility (a11y)</h2>
+    <span class="section-badge badge-html">HTML</span>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">21.</span>
+      <span class="q-text">What are ARIA attributes and when should you use them?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">ARIA (Accessible Rich Internet Applications)</span> attributes add semantic information to elements, helping screen readers understand dynamic content. The first rule of ARIA: use native HTML first.</p>
+      <code>&lt;!-- role defines what an element is --&gt;
+&lt;div role="button" tabindex="0" aria-pressed="false"&gt;Toggle&lt;/div&gt;
+
+&lt;!-- aria-label provides accessible name --&gt;
+&lt;button aria-label="Close dialog"&gt;&times;&lt;/button&gt;
+
+&lt;!-- aria-expanded for toggles --&gt;
+&lt;button aria-expanded="false" aria-controls="menu"&gt;Menu&lt;/button&gt;
+
+&lt;!-- aria-live for dynamic updates --&gt;
+&lt;div aria-live="polite" id="status"&gt;&lt;/div&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">22.</span>
+      <span class="q-text">Why is the alt attribute important for &lt;img&gt; elements?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <code class="tag-inline">alt</code> attribute provides <span class="highlight">alternative text</span> for images. It serves multiple purposes: read by screen readers for blind users, displayed when the image fails to load, and used by search engines for indexing.</p>
+      <code>&lt;!-- Descriptive alt for informative images --&gt;
+&lt;img src="chart.png" alt="Bar chart showing 40% increase in Q3 revenue"&gt;
+
+&lt;!-- Empty alt for decorative images (screen readers skip it) --&gt;
+&lt;img src="divider.png" alt=""&gt;
+
+&lt;!-- Never omit alt entirely --&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">23.</span>
+      <span class="q-text">What is the tabindex attribute and how does it affect keyboard navigation?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">tabindex</code> controls whether and in what order elements receive keyboard focus via the Tab key.</p>
+      <ul>
+        <li><code class="tag-inline">tabindex="0"</code> — element is focusable in natural DOM order</li>
+        <li><code class="tag-inline">tabindex="-1"</code> — focusable via JavaScript, but not Tab key (useful for modals)</li>
+        <li><code class="tag-inline">tabindex="1+"</code> — explicit order (avoid; creates confusing tab flow)</li>
+      </ul>
+      <code>&lt;div role="button" tabindex="0" onclick="..." onkeydown="..."&gt;Custom Button&lt;/div&gt;
+
+&lt;div id="modal" tabindex="-1"&gt;...&lt;/div&gt;
+&lt;script&gt;document.getElementById('modal').focus();&lt;/script&gt;</code>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 5: CSS BASICS ===================== -->
+<div class="section" data-section="css">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">CSS Fundamentals</h2>
+    <span class="section-badge badge-css">CSS</span>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">24.</span>
+      <span class="q-text">What is CSS specificity and how is it calculated?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Specificity determines which CSS rule wins when multiple rules target the same element. It is calculated as a 4-part value: <span class="highlight">[inline, IDs, classes/attrs/pseudoclasses, elements]</span>.</p>
+      <code>/* specificity: 0,0,0,1 */
+p { color: black; }
+
+/* specificity: 0,0,1,1 */
+p.highlight { color: yellow; }
+
+/* specificity: 0,1,0,0 */
+#header { color: blue; }
+
+/* specificity: 1,0,0,0 — always wins (avoid) */
+&lt;p style="color: red"&gt;
+
+/* specificity: overrides all (use sparingly) */
+p { color: green !important; }</code>
+      <p>Higher specificity wins. When equal, the <strong>last declared rule</strong> wins (cascade).</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">25.</span>
+      <span class="q-text">What is the CSS Box Model?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Every HTML element is a rectangular box made up of four areas from inside out:</p>
+      <code>┌─────────────────────────────┐
+│           MARGIN            │  ← outside the border
+│  ┌───────────────────────┐  │
+│  │        BORDER         │  │  ← optional visible border
+│  │  ┌─────────────────┐  │  │
+│  │  │    PADDING      │  │  │  ← space inside border
+│  │  │  ┌───────────┐  │  │  │
+│  │  │  │  CONTENT  │  │  │  │  ← actual content
+│  │  │  └───────────┘  │  │  │
+│  │  └─────────────────┘  │  │
+│  └───────────────────────┘  │
+└─────────────────────────────┘</code>
+      <p>The <code class="tag-inline">box-sizing</code> property changes this: <code class="tag-inline">content-box</code> (default) — width applies to content only. <code class="tag-inline">border-box</code> — width includes padding and border (most commonly desired).</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">26.</span>
+      <span class="q-text">What is the difference between margin and padding?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">Padding</span> is space inside the element (between content and border). It inherits the element's background color. <span class="highlight">Margin</span> is space outside the element (between the border and adjacent elements). Margins are transparent.</p>
+      <code>.box {
+  padding: 20px;   /* space inside, affects clickable area */
+  margin: 10px;    /* space outside, collapses with adjacent margins */
+  background: blue; /* blue shows in padding area, not in margin */
+}</code>
+      <p>Note: <span class="highlight">Margin collapsing</span> — vertical margins between adjacent block elements collapse to the larger of the two values.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">27.</span>
+      <span class="q-text">Explain the CSS cascade — how does CSS decide which rule to apply?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The cascade resolves style conflicts using this priority order (highest to lowest):</p>
+      <ol>
+        <li>User-agent <code class="tag-inline">!important</code> declarations</li>
+        <li>Author <code class="tag-inline">!important</code> declarations</li>
+        <li>Author normal declarations (your CSS)</li>
+        <li>User normal declarations</li>
+        <li>User-agent (browser default) styles</li>
+      </ol>
+      <p>Within the same origin level, <span class="highlight">specificity</span> decides. When specificity is equal, <span class="highlight">source order</span> (last rule wins) decides.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">28.</span>
+      <span class="q-text">What is CSS inheritance? Which properties are inherited by default?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Inheritance means that some CSS properties pass their values from parent to child elements automatically.</p>
+      <p><strong>Inherited by default:</strong> <code class="tag-inline">color</code>, <code class="tag-inline">font-*</code>, <code class="tag-inline">line-height</code>, <code class="tag-inline">letter-spacing</code>, <code class="tag-inline">text-align</code>, <code class="tag-inline">visibility</code>, <code class="tag-inline">cursor</code>, <code class="tag-inline">list-style</code></p>
+      <p><strong>Not inherited:</strong> <code class="tag-inline">margin</code>, <code class="tag-inline">padding</code>, <code class="tag-inline">border</code>, <code class="tag-inline">background</code>, <code class="tag-inline">width</code>, <code class="tag-inline">height</code>, <code class="tag-inline">display</code>, <code class="tag-inline">position</code></p>
+      <code>p { color: inherit; }   /* force inheritance */
+p { color: initial; }   /* reset to browser default */
+p { color: unset; }     /* inherit if inheritable, else initial */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">29.</span>
+      <span class="q-text">What are CSS pseudo-classes and pseudo-elements? Give examples of each.</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">Pseudo-classes</span> (single colon) target elements in a specific <em>state</em>:</p>
+      <code>a:hover { color: red; }
+input:focus { outline: 2px solid blue; }
+li:first-child { font-weight: bold; }
+li:nth-child(2n) { background: #f0f0f0; }  /* even rows */
+input:valid { border-color: green; }</code>
+      <p><span class="highlight">Pseudo-elements</span> (double colon) target a specific <em>part</em> of an element:</p>
+      <code>p::first-line { font-variant: small-caps; }
+p::first-letter { font-size: 2em; float: left; }
+div::before { content: "→ "; }
+div::after  { content: " ←"; }
+::selection { background: yellow; }</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">30.</span>
+      <span class="q-text">What is the difference between display: none and visibility: hidden?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Both hide elements, but differently:</p>
+      <ul>
+        <li><code class="tag-inline">display: none</code> — removes the element from the layout entirely; no space is reserved</li>
+        <li><code class="tag-inline">visibility: hidden</code> — element is invisible but still occupies its space</li>
+        <li><code class="tag-inline">opacity: 0</code> — element is invisible but still occupies space AND still captures pointer events</li>
+      </ul>
+      <code>.gone   { display: none; }       /* layout collapses */
+.invis  { visibility: hidden; }   /* space preserved */
+.transp { opacity: 0; }           /* space preserved + clickable */</code>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 6: LAYOUT ===================== -->
+<div class="section" data-section="css">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">CSS Layout — Flexbox & Grid</h2>
+    <span class="section-badge badge-css">CSS</span>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">31.</span>
+      <span class="q-text">How does Flexbox work? Explain the main axis and cross axis.</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Flexbox is a one-dimensional layout system. Setting <code class="tag-inline">display: flex</code> on a container makes its children <em>flex items</em>.</p>
+      <ul>
+        <li><span class="highlight">Main axis</span> — direction of flex flow (default: horizontal, row). Controlled by <code class="tag-inline">flex-direction</code></li>
+        <li><span class="highlight">Cross axis</span> — perpendicular to main axis</li>
+      </ul>
+      <code>.container {
+  display: flex;
+  flex-direction: row;       /* or: column, row-reverse, column-reverse */
+  justify-content: center;   /* alignment on main axis */
+  align-items: center;       /* alignment on cross axis */
+  flex-wrap: wrap;           /* allow wrapping */
+  gap: 1rem;                 /* space between items */
+}
+
+.item {
+  flex: 1;             /* shorthand: flex-grow flex-shrink flex-basis */
+  align-self: flex-end; /* override align-items for this item */
+}</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">32.</span>
+      <span class="q-text">What is the difference between justify-content and align-items in Flexbox?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">justify-content</code> aligns items along the <span class="highlight">main axis</span>. <code class="tag-inline">align-items</code> aligns items along the <span class="highlight">cross axis</span>.</p>
+      <code>/* Horizontal flex (default row) */
+.flex { display: flex; }
+
+justify-content values: flex-start | flex-end | center |
+                         space-between | space-around | space-evenly
+
+align-items values: flex-start | flex-end | center |
+                    baseline | stretch (default)</code>
+      <p>To center an element both vertically and horizontally:</p>
+      <code>.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">33.</span>
+      <span class="q-text">Explain the flex shorthand property.</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">flex</code> is shorthand for: <code class="tag-inline">flex-grow</code> <code class="tag-inline">flex-shrink</code> <code class="tag-inline">flex-basis</code></p>
+      <code>/* Common values */
+flex: 1;        /* = 1 1 0% — grow and shrink equally, 0 base */
+flex: auto;     /* = 1 1 auto — based on content size */
+flex: none;     /* = 0 0 auto — rigid, doesn't grow or shrink */
+
+flex: 2 1 200px; /* grows twice as fast, can shrink, starts at 200px */</code>
+      <ul>
+        <li><code class="tag-inline">flex-grow</code> — how much item grows relative to others (0 = don't grow)</li>
+        <li><code class="tag-inline">flex-shrink</code> — how much item shrinks when container is too small (0 = don't shrink)</li>
+        <li><code class="tag-inline">flex-basis</code> — starting size before grow/shrink applies</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">34.</span>
+      <span class="q-text">How does CSS Grid differ from Flexbox? When would you use each?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">Flexbox</span> is 1D (row OR column). Best for components: navbars, button groups, card rows. <span class="highlight">CSS Grid</span> is 2D (rows AND columns simultaneously). Best for page layouts and complex 2D structures.</p>
+      <code>/* Flexbox - 1D */
+.nav { display: flex; gap: 1rem; }
+
+/* Grid - 2D */
+.layout {
+  display: grid;
+  grid-template-columns: 200px 1fr 200px;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+}
+
+.header { grid-column: 1 / -1; } /* span all columns */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">35.</span>
+      <span class="q-text">What is the fr unit in CSS Grid?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <span class="highlight">fr (fraction)</span> unit represents a fraction of available space in the grid container after fixed sizes are allocated.</p>
+      <code>.grid {
+  display: grid;
+  grid-template-columns: 200px 1fr 2fr;
+  /* col1: fixed 200px
+     col2: gets 1/3 of remaining space
+     col3: gets 2/3 of remaining space */
+}
+
+/* Responsive grid */
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+/* auto fills columns, min 200px, max 1fr */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">36.</span>
+      <span class="q-text">What is CSS Grid template areas?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">grid-template-areas</code> provides a visual ASCII-art way to name and place grid items.</p>
+      <code>.container {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "sidebar main  main"
+    "footer footer footer";
+  grid-template-columns: 200px 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+}
+
+header  { grid-area: header; }
+aside   { grid-area: sidebar; }
+main    { grid-area: main; }
+footer  { grid-area: footer; }</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">37.</span>
+      <span class="q-text">Explain CSS positioning: static, relative, absolute, fixed, sticky.</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <ul>
+        <li><span class="highlight">static</span> (default) — normal document flow, top/left/etc have no effect</li>
+        <li><span class="highlight">relative</span> — positioned relative to its normal position; creates positioning context</li>
+        <li><span class="highlight">absolute</span> — removed from flow, positioned relative to nearest non-static ancestor</li>
+        <li><span class="highlight">fixed</span> — removed from flow, positioned relative to viewport (stays on scroll)</li>
+        <li><span class="highlight">sticky</span> — hybrid: relative until it hits a threshold, then acts like fixed within its container</li>
+      </ul>
+      <code>.sticky-nav {
+  position: sticky;
+  top: 0;   /* sticks when scrolled to top of viewport */
+  z-index: 100;
+}
+
+.tooltip {
+  position: absolute; /* relative to .card */
+  top: -30px; right: 0;
+}
+.card { position: relative; } /* create positioning context */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">38.</span>
+      <span class="q-text">What is z-index and what is a stacking context?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">z-index</code> controls the stack order of elements. Only works on elements with a position other than <code class="tag-inline">static</code>. A <span class="highlight">stacking context</span> is a three-dimensional conceptual space where z-index comparisons are scoped.</p>
+      <p>New stacking contexts are created by: <code class="tag-inline">position</code> + z-index, <code class="tag-inline">opacity &lt; 1</code>, <code class="tag-inline">transform</code>, <code class="tag-inline">filter</code>, <code class="tag-inline">isolation: isolate</code>.</p>
+      <code>.modal  { position: fixed;    z-index: 1000; }
+.overlay{ position: fixed;    z-index: 999;  }
+.header { position: sticky;   z-index: 100;  }
+
+/* z-index only competes within the same stacking context */</code>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 7: CSS SELECTORS ===================== -->
+<div class="section" data-section="css">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">CSS Selectors & Units</h2>
+    <span class="section-badge badge-css">CSS</span>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">39.</span>
+      <span class="q-text">What are all the CSS selector combinators?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <code>/* Descendant — any nested p inside .box */
+.box p { }
+
+/* Child (direct only) */
+.box > p { }
+
+/* Adjacent sibling — p immediately after h2 */
+h2 + p { }
+
+/* General sibling — all p after h2 in same parent */
+h2 ~ p { }
+
+/* Attribute selectors */
+[type="text"] { }
+[href^="https"] { }  /* starts with */
+[href$=".pdf"]  { }  /* ends with */
+[class*="btn"]  { }  /* contains */
+
+/* :is() and :where() for grouping */
+:is(h1, h2, h3) { color: blue; }  /* has specificity of arg */
+:where(h1, h2)  { color: blue; }  /* always 0 specificity */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">40.</span>
+      <span class="q-text">What is the difference between em, rem, px, %, vw, and vh?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <ul>
+        <li><span class="highlight">px</span> — absolute pixels (not truly absolute on high-DPI)</li>
+        <li><span class="highlight">em</span> — relative to the parent element's font-size (compounds!)</li>
+        <li><span class="highlight">rem</span> — relative to the root element's font-size (html, usually 16px)</li>
+        <li><span class="highlight">%</span> — relative to the parent element (property-dependent)</li>
+        <li><span class="highlight">vw</span> — 1% of viewport width</li>
+        <li><span class="highlight">vh</span> — 1% of viewport height</li>
+        <li><span class="highlight">vmin/vmax</span> — min/max of vw or vh</li>
+        <li><span class="highlight">ch</span> — width of the "0" character in current font</li>
+      </ul>
+      <code>html { font-size: 16px; }
+h1 { font-size: 2rem; }   /* 32px — always predictable */
+p  { font-size: 1.1em; }  /* relative to parent — can compound */
+.hero { min-height: 100vh; width: 100vw; }</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">41.</span>
+      <span class="q-text">What are CSS custom properties (CSS variables)?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>CSS custom properties store values that can be reused throughout a stylesheet. They are declared with <code class="tag-inline">--name</code> and accessed with <code class="tag-inline">var()</code>.</p>
+      <code>:root {
+  --primary: #3498db;
+  --spacing-md: 1rem;
+  --radius: 8px;
+}
+
+.button {
+  background: var(--primary);
+  padding: var(--spacing-md);
+  border-radius: var(--radius);
+}
+
+/* With fallback */
+color: var(--text-color, black);
+
+/* JS access */
+document.documentElement.style.setProperty('--primary', '#ff0000');</code>
+      <p>Unlike preprocessor variables (Sass), CSS custom properties are <span class="highlight">live in the browser</span>, scoped to the DOM, and can be changed with JavaScript.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">42.</span>
+      <span class="q-text">What are CSS container queries and how do they differ from media queries?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">Media queries</span> respond to the viewport size. <span class="highlight">Container queries</span> respond to the size of a parent container element — much more useful for component-based design.</p>
+      <code>/* Media query — viewport-based */
+@media (min-width: 600px) {
+  .card { flex-direction: row; }
+}
+
+/* Container query — parent-based */
+.card-wrapper {
+  container-type: inline-size;
+  container-name: card;
+}
+
+@container card (min-width: 400px) {
+  .card { flex-direction: row; }
+}</code>
+      <p>Container queries let a component adapt to its context regardless of viewport size.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 8: RESPONSIVE & ANIMATIONS ===================== -->
+<div class="section" data-section="css">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2 class="section-title">Responsive Design & Animations</h2>
+    <span class="section-badge badge-css">CSS</span>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">43.</span>
+      <span class="q-text">What is mobile-first design and why is it recommended?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">Mobile-first</span> means writing base styles for small screens first, then using <code class="tag-inline">min-width</code> media queries to add complexity for larger screens. It's recommended because:</p>
+      <ul>
+        <li>Forces prioritization of content (mobile has constraints)</li>
+        <li>Better performance (small screens get minimal CSS)</li>
+        <li>Progressive enhancement philosophy</li>
+        <li>Over 60% of web traffic is mobile</li>
+      </ul>
+      <code>/* Mobile first */
+.container { width: 100%; padding: 1rem; }
+
+@media (min-width: 768px) {
+  .container { width: 720px; padding: 2rem; }
+}
+
+@media (min-width: 1024px) {
+  .container { width: 960px; }
+}</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">44.</span>
+      <span class="q-text">What is the difference between CSS transitions and CSS animations?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">Transitions</span> animate between two states (from→to) and require a trigger (hover, class change). <span class="highlight">Animations</span> (keyframes) can run automatically, loop, and have multiple intermediate states.</p>
+      <code>/* Transition — requires trigger */
+.btn {
+  transition: background 0.3s ease, transform 0.2s;
+}
+.btn:hover { background: blue; transform: scale(1.05); }
+
+/* Animation — runs on its own */
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.icon {
+  animation: pulse 2s ease-in-out infinite;
+}</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">45.</span>
+      <span class="q-text">What CSS properties trigger layout, paint, and composite? Why does it matter?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The browser rendering pipeline: <strong>Layout → Paint → Composite</strong>. Changing expensive properties forces earlier stages:</p>
+      <ul>
+        <li><span class="highlight">Layout (reflow)</span> — <code class="tag-inline">width</code>, <code class="tag-inline">height</code>, <code class="tag-inline">margin</code>, <code class="tag-inline">padding</code>, <code class="tag-inline">font-size</code> — most expensive</li>
+        <li><span class="highlight">Paint</span> — <code class="tag-inline">color</code>, <code class="tag-inline">background</code>, <code class="tag-inline">box-shadow</code> — redraws pixels</li>
+        <li><span class="highlight">Composite only</span> — <code class="tag-inline">transform</code>, <code class="tag-inline">opacity</code> — runs on GPU, cheapest</li>
+      </ul>
+      <code>/* AVOID — triggers layout */
+.animate { animation: moveX; }
+@keyframes moveX { to { left: 100px; } }
+
+/* PREFER — composite only, GPU-accelerated */
+.animate { animation: moveX; }
+@keyframes moveX { to { transform: translateX(100px); } }</code>
+      <p>Using <code class="tag-inline">will-change: transform</code> hints to the browser to promote an element to its own compositor layer.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">46.</span>
+      <span class="q-text">What is the clamp() function and how is it used for responsive typography?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">clamp(min, preferred, max)</code> clamps a value between a minimum and maximum, with a preferred value in between. Perfect for fluid typography.</p>
+      <code>h1 {
+  /* Never smaller than 1.5rem, never larger than 3rem,
+     fluid in between based on viewport */
+  font-size: clamp(1.5rem, 4vw, 3rem);
+}
+
+.container {
+  width: clamp(300px, 80%, 1200px);
+  padding: clamp(1rem, 3vw, 3rem);
+}</code>
+      <p>This eliminates the need for multiple font-size breakpoints in media queries.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">47.</span>
+      <span class="q-text">What are CSS logical properties?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Logical properties adapt to the writing mode (LTR, RTL, vertical), rather than being tied to physical directions.</p>
+      <code>/* Physical — breaks in RTL layouts */
+.card {
+  margin-left: 1rem;
+  border-right: 1px solid;
+}
+
+/* Logical — works for all writing modes */
+.card {
+  margin-inline-start: 1rem; /* left in LTR, right in RTL */
+  border-inline-end: 1px solid;
+}
+
+/* Other logical properties */
+padding-block: 1rem;         /* top + bottom */
+padding-inline: 2rem;        /* left + right */
+inset-block-start: 0;        /* top */
+max-inline-size: 800px;      /* max-width */</code>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 9: ADVANCED CSS ===================== -->
+<div class="section" data-section="css">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <h2 class="section-title">Advanced CSS Concepts</h2>
+    <span class="section-badge badge-css">CSS</span>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">48.</span>
+      <span class="q-text">What is the BEM naming convention and why use it?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">BEM</span> stands for Block, Element, Modifier. It's a naming convention for CSS classes that creates self-documenting, low-specificity, scalable CSS.</p>
+      <code>/* Block — standalone component */
+.card { }
+
+/* Element — child of block (double underscore) */
+.card__title { }
+.card__image { }
+.card__footer { }
+
+/* Modifier — variant of block/element (double dash) */
+.card--featured { }
+.card--dark { }
+.card__title--large { }
+
+/* HTML */
+&lt;div class="card card--featured"&gt;
+  &lt;h2 class="card__title card__title--large"&gt;...&lt;/h2&gt;
+  &lt;img class="card__image"&gt;
+&lt;/div&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">49.</span>
+      <span class="q-text">What is the CSS :has() pseudo-class?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <code class="tag-inline">:has()</code> pseudo-class (2023) lets you select a parent based on its descendants — often called the "parent selector."</p>
+      <code>/* Style a form-group that contains an invalid input */
+.form-group:has(input:invalid) {
+  border-color: red;
+}
+
+/* Style figure that has a figcaption */
+figure:has(figcaption) { border: 1px solid; }
+
+/* Card without an image */
+.card:not(:has(img)) { padding: 2rem; }
+
+/* Style label before a checked checkbox */
+label:has(+ input:checked) { font-weight: bold; }</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">50.</span>
+      <span class="q-text">What are CSS layers (@layer) and why are they useful?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Cascade layers (<code class="tag-inline">@layer</code>) give explicit control over the cascade order, making it easier to manage third-party CSS, resets, and component styles without specificity wars.</p>
+      <code>/* Declare layer order (last listed = highest priority) */
+@layer reset, base, components, utilities;
+
+@layer reset {
+  * { margin: 0; box-sizing: border-box; }
+}
+
+@layer base {
+  h1 { font-size: 2rem; }
+}
+
+@layer components {
+  .btn { background: blue; padding: 0.5rem 1rem; }
+}
+
+@layer utilities {
+  .mt-4 { margin-top: 1rem !important; }
+}</code>
+      <p>Unlayered styles have higher priority than all layers, so third-party CSS in layers can be easily overridden.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">51.</span>
+      <span class="q-text">What is the CSS object-fit property used for?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">object-fit</code> controls how an <code class="tag-inline">&lt;img&gt;</code> or <code class="tag-inline">&lt;video&gt;</code> fills its container. Essential for responsive images.</p>
+      <code>.hero-image {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;    /* fills box, crops if needed - most common */
+  object-position: center top;  /* control crop position */
+}
+
+/* object-fit values */
+fill    /* stretches to fill (default, may distort) */
+contain /* fits inside, letterbox if needed */
+cover   /* fills box, maintains ratio, clips */
+none    /* natural size */
+scale-down /* smaller of none or contain */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">52.</span>
+      <span class="q-text">What is a CSS reset and why might you use one?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Different browsers have different default styles. A <span class="highlight">CSS reset</span> removes these inconsistencies so you start from a predictable baseline.</p>
+      <code>/* Modern CSS reset (minimal) */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img, video { max-width: 100%; display: block; }
+
+input, button, textarea, select { font: inherit; }
+
+/* Popular choices: */
+/* - Eric Meyer's Reset (aggressive) */
+/* - Normalize.css (preserves useful defaults) */
+/* - Modern CSS Reset by Andy Bell */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">53.</span>
+      <span class="q-text">What is CSS subgrid and when would you use it?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">Subgrid</span> allows a nested grid element to participate in the parent grid's track sizing. This solves the "card alignment" problem where items in different cards need to align with each other.</p>
+      <code>.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.card {
+  display: grid;
+  /* Card rows inherit from parent grid rows */
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+/* Now title, body, footer of all cards align! */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">54.</span>
+      <span class="q-text">How does the CSS overflow property work?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <code>overflow: visible; /* default — content overflows box */
+overflow: hidden;  /* clips overflowing content */
+overflow: scroll;  /* always shows scrollbar */
+overflow: auto;    /* scrollbar only when needed */
+overflow: clip;    /* clips without establishing formatting context */
+
+/* Axis-specific */
+overflow-x: hidden;
+overflow-y: auto;
+
+/* Modern: overflow: hidden creates a block formatting context
+   which also clears floats and prevents margin collapse */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">55.</span>
+      <span class="q-text">What is the difference between transform and position for moving elements?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">transform: translate()</code> moves an element visually without affecting layout. <code class="tag-inline">position</code> with <code class="tag-inline">top/left</code> changes the element's position in the layout flow (for absolute/fixed) or relative to its original position (relative).</p>
+      <code>/* Transform — does NOT affect surrounding elements' layout */
+.tooltip { transform: translateY(-100%); }
+
+/* Position — relative mode, nearby elements unaffected */
+.tooltip { position: relative; top: -100%; }
+
+/* For animations: ALWAYS prefer transform (GPU-accelerated) */
+/* For layout: use position */</code>
+      <p>Also: <code class="tag-inline">transform</code> creates a new stacking context, which can affect z-index behavior.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== SECTION 10: COMMON QUESTIONS ===================== -->
+<div class="section" data-section="both">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <h2 class="section-title">More Questions — HTML & CSS</h2>
+    <span class="section-badge badge-both">Both</span>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">56.</span>
+      <span class="q-text">What are the different heading levels and when should you use each?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>HTML has six heading levels (<code class="tag-inline">h1</code>–<code class="tag-inline">h6</code>) representing document hierarchy:</p>
+      <ul>
+        <li><code class="tag-inline">h1</code> — main page title; use only one per page (SEO)</li>
+        <li><code class="tag-inline">h2</code> — major sections</li>
+        <li><code class="tag-inline">h3</code> — subsections</li>
+        <li><code class="tag-inline">h4-h6</code> — deeper nesting (use sparingly)</li>
+      </ul>
+      <p>Never skip heading levels (e.g., don't go from h2 to h4). Choose headings for <em>structure</em>, not visual size — use CSS for sizing.</p>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">57.</span>
+      <span class="q-text">What is the srcset attribute on &lt;img&gt; and how does it help?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">srcset</code> provides multiple image sources for the browser to choose from based on screen size/density.</p>
+      <code>&lt;!-- Pixel density descriptor --&gt;
+&lt;img src="logo.png" srcset="logo@2x.png 2x, logo@3x.png 3x" alt="Logo"&gt;
+
+&lt;!-- Width descriptor with sizes --&gt;
+&lt;img
+  src="photo-800.jpg"
+  srcset="photo-400.jpg 400w, photo-800.jpg 800w, photo-1200.jpg 1200w"
+  sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+  alt="Photo"&gt;</code>
+      <p>The browser picks the most appropriate image, saving bandwidth on small screens and providing sharp images on high-DPI displays.</p>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">58.</span>
+      <span class="q-text">What is the &lt;picture&gt; element and how does it differ from srcset?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">&lt;picture&gt;</code> provides <span class="highlight">art direction</span> — you control which image is shown at which breakpoint. <code class="tag-inline">srcset</code> lets the browser choose based on display conditions.</p>
+      <code>&lt;picture&gt;
+  &lt;!-- Modern format with fallback --&gt;
+  &lt;source type="image/avif" srcset="photo.avif"&gt;
+  &lt;source type="image/webp" srcset="photo.webp"&gt;
+  &lt;!-- Different crop for mobile --&gt;
+  &lt;source media="(max-width: 600px)" srcset="photo-portrait.jpg"&gt;
+  &lt;!-- Fallback --&gt;
+  &lt;img src="photo.jpg" alt="A photo"&gt;
+&lt;/picture&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">59.</span>
+      <span class="q-text">What is lazy loading and how do you implement it natively in HTML?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Lazy loading defers loading of off-screen images/iframes until they're about to enter the viewport, improving initial page load performance.</p>
+      <code>&lt;!-- Native lazy loading --&gt;
+&lt;img src="photo.jpg" alt="Photo" loading="lazy"&gt;
+&lt;iframe src="map.html" loading="lazy"&gt;&lt;/iframe&gt;
+
+&lt;!-- Values: lazy | eager | auto --&gt;
+&lt;!-- Always eager-load above-the-fold images --&gt;
+&lt;img src="hero.jpg" alt="Hero" loading="eager" fetchpriority="high"&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">60.</span>
+      <span class="q-text">What is the Shadow DOM?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <span class="highlight">Shadow DOM</span> is an encapsulated DOM subtree attached to an element, with scoped CSS. It's the foundation of Web Components. Styles inside the shadow root do not leak out, and outside styles don't affect shadow DOM elements.</p>
+      <code>class MyCard extends HTMLElement {
+  constructor() {
+    super();
+    const shadow = this.attachShadow({ mode: 'open' });
+    shadow.innerHTML = `
+      &lt;style&gt;
+        /* This CSS only applies inside this component */
+        h2 { color: blue; }
+      &lt;/style&gt;
+      &lt;h2&gt;&lt;slot name="title"&gt;&lt;/slot&gt;&lt;/h2&gt;
+      &lt;slot&gt;&lt;/slot&gt;
+    `;
+  }
+}
+customElements.define('my-card', MyCard);</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">61.</span>
+      <span class="q-text">How do you vertically center an element in CSS (multiple methods)?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <code>/* Method 1: Flexbox (most common) */
+.parent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Method 2: Grid */
+.parent {
+  display: grid;
+  place-items: center;
+}
+
+/* Method 3: Absolute + transform */
+.child {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Method 4: margin auto in flex */
+.child { margin: auto; }
+
+/* Method 5: line-height (single line text only) */
+.btn { height: 40px; line-height: 40px; }</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">62.</span>
+      <span class="q-text">What is the difference between min-width and max-width in media queries?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">min-width</code> — styles apply when the viewport is <em>at least</em> this wide (mobile-first, additive). <code class="tag-inline">max-width</code> — styles apply when the viewport is <em>at most</em> this wide (desktop-first).</p>
+      <code>/* Mobile-first: min-width */
+.col { width: 100%; }
+@media (min-width: 768px)  { .col { width: 50%; } }
+@media (min-width: 1024px) { .col { width: 33%; } }
+
+/* Desktop-first: max-width */
+.col { width: 33%; }
+@media (max-width: 1023px) { .col { width: 50%; } }
+@media (max-width: 767px)  { .col { width: 100%; } }</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">63.</span>
+      <span class="q-text">What are CSS blend modes?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>CSS blend modes control how layers composite with each other, similar to Photoshop layers:</p>
+      <code>/* mix-blend-mode: blends element with what's behind it */
+.text {
+  mix-blend-mode: multiply;   /* darkens */
+}
+
+/* background-blend-mode: blends backgrounds with each other */
+.hero {
+  background-image: url(texture.png), url(photo.jpg);
+  background-blend-mode: screen;
+}
+
+/* Values: normal, multiply, screen, overlay, darken,
+   lighten, color-dodge, color-burn, hard-light,
+   soft-light, difference, exclusion, hue, saturation,
+   color, luminosity */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">64.</span>
+      <span class="q-text">What is the aspect-ratio property in CSS?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <code class="tag-inline">aspect-ratio</code> property sets the preferred aspect ratio of a box. If you set one dimension, the other is calculated automatically.</p>
+      <code>.video-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;  /* always 16:9, no more padding hacks */
+}
+
+.avatar {
+  width: 60px;
+  aspect-ratio: 1;  /* always square */
+  border-radius: 50%;
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">65.</span>
+      <span class="q-text">What is a Block Formatting Context (BFC) and how do you trigger one?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>A <span class="highlight">BFC</span> is an isolated layout region where block boxes are laid out. It prevents margin collapse, contains floats, and doesn't overlap floated elements.</p>
+      <p>Triggered by:</p>
+      <code>overflow: hidden | auto | scroll   /* most common */
+display: flow-root              /* modern, explicit */
+position: absolute | fixed
+display: flex | grid | inline-flex
+float: left | right
+contain: layout
+column-count: 2</code>
+      <p>Common use: clearing floats, preventing margin collapse between parent/child.</p>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">66.</span>
+      <span class="q-text">What is the difference between &lt;section&gt;, &lt;article&gt;, and &lt;div&gt;?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <ul>
+        <li><span class="highlight">&lt;div&gt;</span> — generic non-semantic container. Use when no semantic element fits.</li>
+        <li><span class="highlight">&lt;section&gt;</span> — thematic grouping of content that would appear in a document outline. Should have a heading. Relates to other page sections.</li>
+        <li><span class="highlight">&lt;article&gt;</span> — self-contained, independently redistributable content (blog post, news article, comment, product card). Could exist as a standalone document.</li>
+      </ul>
+      <code>&lt;main&gt;
+  &lt;article&gt;
+    &lt;h1&gt;Post Title&lt;/h1&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Introduction&lt;/h2&gt;
+    &lt;/section&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Conclusion&lt;/h2&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">67.</span>
+      <span class="q-text">What is the purpose of the &lt;head&gt; element? What can go inside it?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <code class="tag-inline">&lt;head&gt;</code> contains <span class="highlight">metadata</span> about the document — information not displayed on the page but used by browsers, search engines, and social sharing.</p>
+      <code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="Page description for SEO"&gt;
+  &lt;meta property="og:title" content="Open Graph for social sharing"&gt;
+  &lt;title&gt;Page Title (shown in tab)&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;link rel="icon" href="favicon.ico"&gt;
+  &lt;link rel="canonical" href="https://example.com/page"&gt;
+  &lt;script src="analytics.js" async&gt;&lt;/script&gt;
+&lt;/head&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">68.</span>
+      <span class="q-text">What is the difference between rgba() and hsla() color formats?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Both support alpha transparency, but differ in how color is described:</p>
+      <code>/* rgba — Red, Green, Blue, Alpha (0-1) */
+color: rgba(50, 150, 255, 0.8);
+
+/* hsla — Hue (0-360°), Saturation (%), Lightness (%), Alpha */
+color: hsla(210, 100%, 60%, 0.8);
+
+/* HSL is more intuitive for designers:
+   - Hue: color wheel angle (0=red, 120=green, 240=blue)
+   - Saturation: 0%=gray, 100%=vivid
+   - Lightness: 0%=black, 50%=normal, 100%=white */
+
+/* Modern CSS supports space-separated syntax */
+color: hsl(210 100% 60% / 0.8);
+color: rgb(50 150 255 / 0.8);</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">69.</span>
+      <span class="q-text">What is the gap property in CSS and where can it be used?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">gap</code> (formerly <code class="tag-inline">grid-gap</code>) defines the space between flex/grid items. Unlike margin, it only applies between items (not on the outer edges).</p>
+      <code>.flex-container {
+  display: flex;
+  gap: 1rem;             /* same gap all directions */
+  gap: 2rem 1rem;        /* row-gap column-gap */
+}
+
+.grid-container {
+  display: grid;
+  gap: 20px;
+  row-gap: 30px;         /* vertical gap */
+  column-gap: 10px;      /* horizontal gap */
+}
+
+/* gap replaces the old margin hacks: */
+/* .item + .item { margin-left: 1rem } */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">70.</span>
+      <span class="q-text">What is the CSS paint API / Houdini and what problems does it solve?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">CSS Houdini</span> is a set of APIs that expose the CSS engine internals to JavaScript, letting developers extend CSS directly. The <strong>Paint API</strong> lets you create custom CSS images programmatically.</p>
+      <code>/* Register a custom paint worklet */
+CSS.paintWorklet.addModule('checkerboard.js');
+
+/* Use it in CSS */
+.element {
+  background-image: paint(checkerboard);
+  --checker-size: 10;
+  --checker-color: red;
+}
+
+/* checkerboard.js */
+class CheckerboardPainter {
+  paint(ctx, size, props) {
+    // canvas-like drawing API
+    const s = props.get('--checker-size').value;
+    // ... draw checkerboard
+  }
+}
+registerPaint('checkerboard', CheckerboardPainter);</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">71.</span>
+      <span class="q-text">What are the differences between cookies, localStorage, and sessionStorage?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <ul>
+        <li><span class="highlight">Cookies</span> — ~4KB, sent with every HTTP request (server can read), expiry can be set, accessible from JS unless HttpOnly, can be scoped to paths/domains</li>
+        <li><span class="highlight">localStorage</span> — ~5MB, never sent to server, persists until cleared, synchronous</li>
+        <li><span class="highlight">sessionStorage</span> — ~5MB, never sent to server, cleared when tab closes, not shared across tabs</li>
+      </ul>
+      <code>// Cookie
+document.cookie = "user=ali; expires=Fri, 31 Dec 2025 23:59:59 GMT; path=/";
+
+// localStorage - persists
+localStorage.setItem('token', 'abc123');
+const token = localStorage.getItem('token');
+
+// sessionStorage - tab-scoped
+sessionStorage.setItem('formDraft', JSON.stringify(formData));</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">72.</span>
+      <span class="q-text">How does the CSS calc() function work?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">calc()</code> performs math calculations mixing different units, resolved at layout time.</p>
+      <code>/* Mix units! */
+.sidebar  { width: calc(100% - 300px); }
+.element  { padding: calc(1rem + 10px); }
+
+/* Full page minus header */
+.main     { min-height: calc(100vh - 60px); }
+
+/* Can use CSS variables */
+:root { --header: 60px; }
+.main { height: calc(100vh - var(--header)); }
+
+/* Nested calc */
+width: calc(33% - calc(1rem * 2));</code>
+      <p>Note: spaces around operators (+ -) are required. * and / don't need spaces but are good practice.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">73.</span>
+      <span class="q-text">What is the CSS filter property used for?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">filter</code> applies graphical effects like blur, brightness, and color manipulation to elements.</p>
+      <code>img {
+  filter: blur(4px);
+  filter: brightness(0.5);        /* 0=black, 1=normal, 2=double */
+  filter: contrast(200%);
+  filter: grayscale(100%);
+  filter: hue-rotate(90deg);
+  filter: invert(100%);
+  filter: opacity(50%);
+  filter: saturate(2);
+  filter: sepia(100%);
+  filter: drop-shadow(2px 4px 6px black); /* unlike box-shadow, follows shape */
+}
+
+/* Combine multiple filters */
+img:hover {
+  filter: brightness(1.2) saturate(1.5) contrast(1.1);
+}</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">74.</span>
+      <span class="q-text">What is the Content Security Policy (CSP) meta tag?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">CSP</span> is a security mechanism that tells the browser which resources are allowed to load, preventing XSS attacks.</p>
+      <code>&lt;!-- Via meta tag --&gt;
+&lt;meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; 
+               script-src 'self' https://cdn.example.com;
+               style-src 'self' 'unsafe-inline';
+               img-src 'self' data: https:;"&gt;
+
+&lt;!-- More powerful via HTTP header (preferred) --&gt;
+Content-Security-Policy: default-src 'self';</code>
+      <p>Directives: <code class="tag-inline">default-src</code>, <code class="tag-inline">script-src</code>, <code class="tag-inline">style-src</code>, <code class="tag-inline">img-src</code>, <code class="tag-inline">connect-src</code>, <code class="tag-inline">font-src</code>, <code class="tag-inline">frame-src</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">75.</span>
+      <span class="q-text">What is the CSS scroll-snap feature?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>CSS Scroll Snap creates "snap points" so scrolling stops at defined positions — great for carousels, page sections, and sliders without JavaScript.</p>
+      <code>.container {
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory; /* or: y, both; mandatory or proximity */
+  display: flex;
+}
+
+.slide {
+  flex: 0 0 100%;           /* full width slides */
+  scroll-snap-align: start; /* or: center, end */
+}
+
+/* Page sections */
+.page { scroll-snap-type: y mandatory; height: 100vh; overflow-y: scroll; }
+section { scroll-snap-align: start; height: 100vh; }</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">76.</span>
+      <span class="q-text">What is the purpose of the rel attribute on anchor and link tags?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">rel</code> (relationship) defines the relationship between the current document and the linked resource.</p>
+      <code>&lt;!-- Link tag rels --&gt;
+&lt;link rel="stylesheet" href="..."&gt;
+&lt;link rel="icon" href="..."&gt;
+&lt;link rel="canonical" href="..."&gt;
+&lt;link rel="preload" href="font.woff2" as="font"&gt;
+&lt;link rel="prefetch" href="next-page.html"&gt;
+
+&lt;!-- Anchor tag rels --&gt;
+&lt;a href="https://ext.com" rel="noopener noreferrer" target="_blank"&gt;
+  External link
+&lt;/a&gt;
+&lt;!-- noopener: prevents new page from accessing window.opener (security) --&gt;
+&lt;!-- noreferrer: hides referrer header + implies noopener --&gt;
+
+&lt;a href="sponsored.html" rel="sponsored"&gt;Ad&lt;/a&gt;  &lt;!-- SEO signal --&gt;
+&lt;a href="comment.html"  rel="nofollow"&gt;&lt;/a&gt;     &lt;!-- no SEO value --&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">77.</span>
+      <span class="q-text">What is the CSS content property and when can you use it?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">content</code> is used with <code class="tag-inline">::before</code> and <code class="tag-inline">::after</code> pseudo-elements to insert generated content.</p>
+      <code>.required::after { content: " *"; color: red; }
+.link::after    { content: " ↗"; }
+
+/* Insert attribute value */
+abbr::after { content: " (" attr(title) ")"; }
+
+/* Counter */
+.chapter { counter-increment: chapter; }
+.chapter::before { content: "Chapter " counter(chapter) ": "; }
+
+/* Quote marks */
+q { quotes: "\201C" "\201D"; }
+q::before { content: open-quote; }
+q::after  { content: close-quote; }
+
+/* content: "" is needed to display pseudo-elements with non-text styling */
+.clearfix::after { content: ""; display: block; clear: both; }</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">78.</span>
+      <span class="q-text">What is CORS and how does it relate to HTML resource loading?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">CORS (Cross-Origin Resource Sharing)</span> is a browser security mechanism that restricts web pages from making requests to a different origin than the one that served the page.</p>
+      <code>&lt;!-- crossorigin attribute for CORS-enabled resources --&gt;
+&lt;img src="https://other.com/img.jpg" crossorigin="anonymous"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;script src="https://cdn.example.com/lib.js" crossorigin="use-credentials"&gt;&lt;/script&gt;
+
+&lt;!-- Server must respond with: --&gt;
+&lt;!-- Access-Control-Allow-Origin: * (or specific origin) --&gt;</code>
+      <p>Required when: fetching canvas data from cross-origin images, using WebGL textures, loading fonts, preloading resources with <code class="tag-inline">link rel="preload"</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">79.</span>
+      <span class="q-text">What is the CSS color-scheme property?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">color-scheme</code> tells the browser which color scheme an element supports, allowing native UI elements (scrollbars, inputs, checkboxes) to adapt to dark/light mode.</p>
+      <code>:root {
+  color-scheme: light dark;  /* supports both */
+}
+
+/* Or force a specific scheme */
+:root { color-scheme: dark; }
+
+/* Detect user preference */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a1a;
+    --text: #e8e8e8;
+  }
+}
+
+&lt;!-- HTML meta tag --&gt;
+&lt;meta name="color-scheme" content="light dark"&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">80.</span>
+      <span class="q-text">What are CSS counters and how do you use them?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>CSS counters are like variables maintained by CSS that can be incremented by CSS rules and used in generated content.</p>
+      <code>/* Chapter numbering */
+body { counter-reset: chapter; }
+
+h2 {
+  counter-increment: chapter;
+}
+
+h2::before {
+  content: "Chapter " counter(chapter) ": ";
+}
+
+/* Nested list with section.subsection numbering */
+ol {
+  counter-reset: section;
+  list-style-type: none;
+}
+
+li::before {
+  counter-increment: section;
+  content: counters(section, ".") " ";
+}</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">81.</span>
+      <span class="q-text">What are HTML template elements and document fragments?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">&lt;template&gt;</code> holds HTML that is inert (not rendered, not processed by the browser) until activated via JavaScript. A <span class="highlight">DocumentFragment</span> is a lightweight DOM node that enables batch DOM updates.</p>
+      <code>&lt;template id="card-template"&gt;
+  &lt;div class="card"&gt;
+    &lt;h2 class="card__title"&gt;&lt;/h2&gt;
+    &lt;p class="card__body"&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+const tmpl = document.getElementById('card-template');
+const clone = tmpl.content.cloneNode(true);
+clone.querySelector('.card__title').textContent = 'Hello';
+document.body.appendChild(clone);
+
+// DocumentFragment — batch append without layout thrashing
+const frag = document.createDocumentFragment();
+for (const item of items) {
+  const li = document.createElement('li');
+  li.textContent = item;
+  frag.appendChild(li);
+}
+ul.appendChild(frag); // single DOM operation
+&lt;/script&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">82.</span>
+      <span class="q-text">What is the CSS text-overflow property?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <code>/* Single line truncation with ellipsis */
+.truncate {
+  white-space: nowrap;    /* prevent wrapping */
+  overflow: hidden;       /* hide overflow */
+  text-overflow: ellipsis; /* show ... */
+  max-width: 200px;
+}
+
+/* Multi-line clamp (CSS) */
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Modern single-property approach */
+.clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  line-clamp: 3;   /* not yet universal */
+}</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">83.</span>
+      <span class="q-text">What are HTML entity codes and when do you need them?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>HTML entities represent special characters that have meaning in HTML syntax or aren't on standard keyboards.</p>
+      <code>&amp;lt;   → &lt;  (less-than, would be interpreted as tag open)
+&amp;gt;   → &gt;  (greater-than)
+&amp;amp;  → &amp;  (ampersand — use in URLs and text)
+&amp;quot; → "  (double quote)
+&amp;apos; → '  (apostrophe)
+&amp;nbsp; → non-breaking space (prevents line break)
+&amp;copy; → ©  (copyright)
+&amp;reg;  → ®  (registered trademark)
+&amp;mdash;→ —  (em dash)
+&amp;ndash;→ –  (en dash)</code>
+      <p>With UTF-8 charset declared, you can usually paste most characters directly. Entities are mainly needed for <code class="tag-inline">&lt;</code>, <code class="tag-inline">&gt;</code>, and <code class="tag-inline">&amp;</code> in HTML context.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">84.</span>
+      <span class="q-text">What is CSS containment and the contain property?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <code class="tag-inline">contain</code> property allows the browser to isolate a subtree from the rest of the document for rendering optimizations.</p>
+      <code>contain: none    /* default */
+contain: layout  /* layout inside doesn't affect outside */
+contain: paint   /* children won't show outside boundary */
+contain: size    /* element's size doesn't depend on children */
+contain: style   /* CSS counters are scoped */
+
+contain: strict  /* = layout paint size */
+contain: content /* = layout paint */
+
+/* content-visibility optimization */
+.off-screen-section {
+  content-visibility: auto;     /* skip rendering until near viewport */
+  contain-intrinsic-size: 200px; /* estimated size for scrollbar */
+}</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">85.</span>
+      <span class="q-text">What are the HTML5 structural elements and their intended usage?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <code>&lt;header&gt;   — intro content, logo, nav for a section or page
+&lt;nav&gt;      — major block of navigation links
+&lt;main&gt;     — dominant content (only one per page)
+&lt;section&gt;  — thematic content group with heading
+&lt;article&gt;  — self-contained, independently syndicated content
+&lt;aside&gt;    — tangentially related content (sidebar, callouts)
+&lt;footer&gt;   — footer for section or page (copyright, links)
+&lt;figure&gt;   — self-contained illustration, diagram, code snippet
+&lt;figcaption&gt; — caption for &lt;figure&gt;
+&lt;address&gt;  — contact information for nearest article/body ancestor
+&lt;time&gt;     — machine-readable date/time
+&lt;mark&gt;     — highlighted/relevant text
+&lt;details&gt;  — disclosure widget (expand/collapse)
+&lt;summary&gt;  — visible heading for &lt;details&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">86.</span>
+      <span class="q-text">How does the CSS grid auto-placement algorithm work?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>When grid items aren't explicitly placed, the auto-placement algorithm fills the grid. You can control it with <code class="tag-inline">grid-auto-flow</code>:</p>
+      <code>/* Default: row — places items left to right, new row when needed */
+grid-auto-flow: row;
+
+/* Column: top to bottom, new column when needed */
+grid-auto-flow: column;
+
+/* Dense packing: fills holes with smaller items */
+grid-auto-flow: row dense;
+
+/* Auto-generated implicit tracks */
+grid-auto-rows: 200px;    /* height of auto-created rows */
+grid-auto-columns: 1fr;   /* width of auto-created columns */
+
+/* Useful responsive pattern */
+grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+/* auto-fill: fills row with as many columns as fit */
+/* auto-fit: same but collapses empty columns */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">87.</span>
+      <span class="q-text">What is the CSS pointer-events property used for?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">pointer-events</code> controls whether an element can be the target of mouse/touch events.</p>
+      <code>/* Common values */
+pointer-events: auto;   /* default, normal behavior */
+pointer-events: none;   /* click-through — element is invisible to clicks */
+
+/* Use cases */
+
+/* Disabled button that looks disabled */
+.btn:disabled { pointer-events: none; opacity: 0.5; }
+
+/* Overlay that doesn't block clicks to elements below */
+.overlay { pointer-events: none; }
+
+/* Click-through loading skeleton */
+.skeleton { pointer-events: none; }
+
+/* SVG-specific values: visiblePainted, visibleFill, etc. */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">88.</span>
+      <span class="q-text">What is the difference between CSS Grid auto-fill and auto-fit?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Both create as many columns as fit in the container, but they differ when there are fewer items than columns:</p>
+      <code>/* auto-fill: empty columns are created (maintain track sizes) */
+grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+/* → [item] [item] [empty] [empty] if items don't fill row */
+
+/* auto-fit: empty columns are collapsed to 0 width */
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+/* → [item=full width] if only one item */
+
+/* Visual difference:
+   auto-fill: items stay at minmax minimum width
+   auto-fit: items stretch to fill available space when few items */</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">89.</span>
+      <span class="q-text">What is the Intersection Observer API?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">Intersection Observer</span> watches when elements enter/leave the viewport or a container, without scroll event listeners (much more performant).</p>
+      <code>const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      // element has entered viewport
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target); // stop observing
+    }
+  });
+}, {
+  root: null,         // viewport as root
+  rootMargin: '0px',  // expand/contract root bounds
+  threshold: 0.5      // 50% of element must be visible
+});
+
+document.querySelectorAll('.animate').forEach(el => observer.observe(el));</code>
+      <p>Use cases: lazy loading, infinite scroll, animate on scroll, ad viewability tracking.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">90.</span>
+      <span class="q-text">What is CSS cascade layers vs specificity — which wins?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Cascade <span class="highlight">layers</span> take priority over specificity. A low-specificity rule in a higher-priority layer beats a high-specificity rule in a lower-priority layer.</p>
+      <code>@layer base, components, utilities;
+
+@layer base {
+  /* Despite high specificity, this loses to utilities */
+  #very-specific-id.with-class { color: blue; }
+}
+
+@layer utilities {
+  /* Low specificity but higher layer = WINS */
+  .text-red { color: red; }
+}
+
+/* Unlayered styles win over ALL layers */
+.anything { color: green; } /* beats utilities layer rules */</code>
+      <p>Priority order: unlayered &gt; last layer &gt; ... &gt; first layer. Within a layer, specificity and source order still apply.</p>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">91.</span>
+      <span class="q-text">What is the difference between &lt;thead&gt;, &lt;tbody&gt;, and &lt;tfoot&gt; in tables?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>These elements group rows in an HTML table for semantic and functional purposes:</p>
+      <code>&lt;table&gt;
+  &lt;caption&gt;Monthly Sales&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope="col"&gt;Month&lt;/th&gt;&lt;th scope="col"&gt;Sales&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;January&lt;/td&gt;&lt;td&gt;$12,000&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;February&lt;/td&gt;&lt;td&gt;$15,000&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;td&gt;Total&lt;/td&gt;&lt;td&gt;$27,000&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code>
+      <p>Benefits: semantic clarity, independent styling, when printing browsers can repeat <code class="tag-inline">&lt;thead&gt;</code> on each page.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">92.</span>
+      <span class="q-text">What are CSS math functions: min(), max(), and clamp()?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <code>/* min(a, b) — uses the SMALLEST value */
+width: min(50%, 600px);
+/* On small screens 50% < 600px so uses 50%
+   On large screens 600px < 50% so caps at 600px */
+
+/* max(a, b) — uses the LARGEST value */
+font-size: max(16px, 1.5vw);
+/* Ensures font never gets smaller than 16px */
+
+/* clamp(min, preferred, max) */
+font-size: clamp(1rem, 2.5vw, 2rem);
+/* min: never below 1rem
+   preferred: scales with viewport
+   max: never above 2rem */
+
+/* Combining */
+width: min(90%, max(300px, 50vw));</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">93.</span>
+      <span class="q-text">What is the CSS @scope at-rule?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">@scope</code> (CSS Scoping Level 1) allows styles to be scoped to a specific subtree of the DOM, enabling proximity-based specificity.</p>
+      <code>/* Styles inside @scope only affect .card descendants */
+@scope (.card) {
+  h2 { color: blue; }      /* only h2 inside .card */
+  p  { font-size: 0.9rem; }
+}
+
+/* Scope with an exclusion — stop at inner .card */
+@scope (.card) to (.card .card) {
+  h2 { color: blue; }
+}
+
+/* Inline scoping with style tags */
+&lt;div class="card"&gt;
+  &lt;style&gt;
+    @scope {
+      h2 { color: blue; }   /* scoped to this element */
+    }
+  &lt;/style&gt;
+  &lt;h2&gt;Scoped heading&lt;/h2&gt;
+&lt;/div&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">94.</span>
+      <span class="q-text">What is the dialog element and how do you use it?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The native <code class="tag-inline">&lt;dialog&gt;</code> element provides a built-in modal/dialog with browser-native focus management, accessibility, and the <code class="tag-inline">::backdrop</code> pseudo-element.</p>
+      <code>&lt;dialog id="myDialog"&gt;
+  &lt;h2&gt;Confirm Action&lt;/h2&gt;
+  &lt;p&gt;Are you sure?&lt;/p&gt;
+  &lt;button id="closeBtn"&gt;Close&lt;/button&gt;
+&lt;/dialog&gt;
+
+&lt;button id="openBtn"&gt;Open Dialog&lt;/button&gt;
+
+&lt;script&gt;
+  const dialog = document.getElementById('myDialog');
+  document.getElementById('openBtn').onclick = () => dialog.showModal();
+  document.getElementById('closeBtn').onclick = () => dialog.close();
+&lt;/script&gt;
+
+&lt;style&gt;
+  dialog::backdrop {
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+  }
+&lt;/style&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">95.</span>
+      <span class="q-text">What are CSS nesting rules (native CSS nesting)?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Native CSS nesting (now widely supported) allows nesting selectors inside other selectors, similar to Sass/Less.</p>
+      <code>.card {
+  background: white;
+  border-radius: 8px;
+
+  /* Nested selector — must start with & or a nesting selector */
+  & .title {
+    font-size: 1.5rem;
+  }
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  &.featured {
+    border: 2px solid gold;
+  }
+
+  /* Media queries can be nested too */
+  @media (max-width: 600px) {
+    padding: 1rem;
+  }
+}</code>
+      <p>The <code class="tag-inline">&amp;</code> represents the parent selector. Without <code class="tag-inline">&amp;</code>, nested rules are treated as descendant selectors.</p>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="easy">
+    <div class="qa-question">
+      <span class="q-num">96.</span>
+      <span class="q-text">What is the difference between ordered and unordered lists? When do you use each?</span>
+      <span class="diff diff-easy">easy</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">&lt;ul&gt;</code> (unordered) uses bullets — for items where order doesn't matter. <code class="tag-inline">&lt;ol&gt;</code> (ordered) uses numbers — for sequential steps. <code class="tag-inline">&lt;dl&gt;</code> (description list) for key-value pairs.</p>
+      <code>&lt;!-- Ingredients: order doesn't matter --&gt;
+&lt;ul&gt;
+  &lt;li&gt;2 eggs&lt;/li&gt;
+  &lt;li&gt;1 cup flour&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Steps: sequence matters --&gt;
+&lt;ol&gt;
+  &lt;li&gt;Preheat oven to 180°C&lt;/li&gt;
+  &lt;li&gt;Mix dry ingredients&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Definition/description list --&gt;
+&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+&lt;/dl&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">97.</span>
+      <span class="q-text">What is CSS writing-mode and how does it affect layout?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <code>writing-mode: horizontal-tb;  /* default: left to right, top to bottom */
+writing-mode: vertical-rl;    /* top to bottom, right to left (Japanese) */
+writing-mode: vertical-lr;    /* top to bottom, left to right */
+
+/* Creative uses */
+.sideways-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg); /* flip direction */
+}
+
+/* Affects which axis is "block" vs "inline"
+   logical properties (margin-block, padding-inline) adapt automatically */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">98.</span>
+      <span class="q-text">What are CSS multi-column layouts?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>CSS multi-column layout automatically flows content into multiple columns, like a newspaper.</p>
+      <code>.news-article {
+  columns: 3;              /* create 3 equal columns */
+  column-width: 200px;     /* browser picks count at this width */
+  column-gap: 2rem;        /* space between columns */
+  column-rule: 1px solid #ccc; /* visual divider */
+}
+
+/* Prevent breaks within an element */
+.figure {
+  break-inside: avoid;    /* or: page-break-inside: avoid */
+}
+
+/* Span across all columns */
+h2 { column-span: all; }
+
+/* columns shorthand: column-width column-count */
+columns: 200px 3;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">99.</span>
+      <span class="q-text">What is the Resize Observer API?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">ResizeObserver</span> efficiently observes changes in an element's size, without polling or window resize events.</p>
+      <code>const observer = new ResizeObserver(entries => {
+  for (const entry of entries) {
+    const { width, height } = entry.contentRect;
+    console.log(`Element is ${width}px × ${height}px`);
+
+    // Respond to element size changes
+    if (width < 400) {
+      entry.target.classList.add('compact');
+    } else {
+      entry.target.classList.remove('compact');
+    }
+  }
+});
+
+observer.observe(document.querySelector('.chart'));
+
+// This was the missing piece for true container queries in JS
+// (Now we have CSS container queries, but ResizeObserver is still useful)</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">100.</span>
+      <span class="q-text">What is the new CSS anchor positioning API?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <span class="highlight">CSS Anchor Positioning</span> (2024) lets you position an element relative to another element anywhere in the DOM — perfect for tooltips, dropdowns, and popovers without JavaScript calculations.</p>
+      <code>/* Define an anchor */
+.button {
+  anchor-name: --my-anchor;
+}
+
+/* Position relative to the anchor */
+.tooltip {
+  position: absolute;
+  position-anchor: --my-anchor;
+  top: anchor(bottom);    /* top of tooltip = bottom of anchor */
+  left: anchor(center);   /* center-aligned horizontally */
+  translate: -50% 0;      /* adjust for centering */
+}
+
+/* With fallback if doesn't fit */
+@position-try --flip-above {
+  top: auto;
+  bottom: anchor(top);
+}
+
+.tooltip { position-try-fallbacks: --flip-above; }</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">101.</span>
+      <span class="q-text">What is the CSS view-timeline and scroll-driven animations?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>CSS scroll-driven animations link animation progress to scroll position — no JavaScript needed for scroll effects!</p>
+      <code>/* Scroll timeline — tied to page scroll */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section {
+  animation: fade-in linear;
+  animation-timeline: view(); /* animate as element enters viewport */
+  animation-range: entry 0% entry 30%; /* when in viewport */
+}
+
+/* Scroll progress bar */
+.progress-bar {
+  transform-origin: left;
+  animation: grow-bar linear;
+  animation-timeline: scroll(); /* tied to page scroll */
+}
+
+@keyframes grow-bar {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">102.</span>
+      <span class="q-text">What is the popover API in HTML?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The native <span class="highlight">Popover API</span> (2023) enables tooltips, menus, and overlays with zero JavaScript, automatic top-layer stacking, and light-dismiss.</p>
+      <code>&lt;!-- Toggle button --&gt;
+&lt;button popovertarget="my-popover"&gt;Open Popover&lt;/button&gt;
+
+&lt;!-- Popover element --&gt;
+&lt;div id="my-popover" popover&gt;
+  &lt;p&gt;This is a popover!&lt;/p&gt;
+  &lt;button popovertarget="my-popover" popovertargetaction="hide"&gt;
+    Close
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- popover types --&gt;
+&lt;!-- popover="auto" — light dismiss (click outside) --&gt;
+&lt;!-- popover="manual" — must be explicitly closed --&gt;
+
+&lt;style&gt;
+  [popover] { padding: 1rem; border-radius: 8px; }
+  [popover]::backdrop { background: rgba(0,0,0,0.2); }
+&lt;/style&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">103.</span>
+      <span class="q-text">What is CSS masking vs clipping?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">Clipping</span> (<code class="tag-inline">clip-path</code>) defines a visible region — pixels outside are removed, fully binary. <span class="highlight">Masking</span> (<code class="tag-inline">mask</code>) uses image luminance/alpha to control visibility with gradual transparency.</p>
+      <code>/* Clipping — binary, no partial transparency */
+.circle { clip-path: circle(50%); }
+.polygon { clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%); }
+
+/* Animate clip-path! */
+.hover:hover { clip-path: circle(100%); }
+
+/* Masking — supports gradients and partial transparency */
+.fade-out {
+  mask-image: linear-gradient(to bottom, black, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+/* Image as mask */
+.masked {
+  mask-image: url('mask.svg');
+  mask-size: cover;
+}</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">104.</span>
+      <span class="q-text">What is the speculation rules API for prerendering?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <span class="highlight">Speculation Rules API</span> (2023) enables smart preloading and prerendering of pages the user is likely to navigate to next, providing near-instant navigation.</p>
+      <code>&lt;script type="speculationrules"&gt;
+{
+  "prerender": [{
+    "source": "document",
+    "where": {
+      "href_matches": "/products/*"
+    },
+    "eagerness": "moderate"
+  }],
+  "prefetch": [{
+    "source": "list",
+    "urls": ["/about", "/contact"]
+  }]
+}
+&lt;/script&gt;</code>
+      <p>Eagerness levels: <code class="tag-inline">immediate</code>, <code class="tag-inline">eager</code>, <code class="tag-inline">moderate</code> (hover), <code class="tag-inline">conservative</code> (click start). Prerender creates a full hidden render of the next page.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">105.</span>
+      <span class="q-text">What are CSS @property rules and why are they useful?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">@property</code> registers custom CSS properties with a type, enabling <span class="highlight">animation of custom properties</span> and better developer tooling.</p>
+      <code>@property --hue {
+  syntax: '&lt;number&gt;';
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Now you can transition/animate it! */
+.rainbow {
+  --hue: 0;
+  background: hsl(var(--hue) 100% 50%);
+  transition: --hue 2s;
+}
+
+.rainbow:hover { --hue: 360; }
+
+/* Without @property, CSS treats custom property changes as discrete
+   (no interpolation). With @property, it knows it's a number
+   and can interpolate between values. */</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">106.</span>
+      <span class="q-text">What is the CSS color-mix() function?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">color-mix()</code> mixes two colors in a specified color space and proportion — replaces JavaScript color manipulation.</p>
+      <code>/* Mix red and blue 50/50 in sRGB */
+color: color-mix(in srgb, red, blue);
+
+/* Tint a color with white */
+.lighter {
+  background: color-mix(in oklch, blue 70%, white);
+}
+
+/* Shade with black */
+.darker {
+  background: color-mix(in oklch, blue 70%, black);
+}
+
+/* Create a semi-transparent version */
+.transparent-primary {
+  --primary: blue;
+  background: color-mix(in srgb, var(--primary) 50%, transparent);
+}
+
+/* Color spaces: srgb, hsl, oklch, lab, display-p3, etc.
+   oklch produces perceptually uniform results */</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">107.</span>
+      <span class="q-text">What are HTML microdata and structured data formats?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p>Structured data helps search engines understand content, enabling <span class="highlight">rich results</span> in search (stars, recipes, events, FAQs).</p>
+      <code>&lt;!-- Microdata (HTML5) --&gt;
+&lt;div itemscope itemtype="https://schema.org/Product"&gt;
+  &lt;span itemprop="name"&gt;Widget Pro&lt;/span&gt;
+  &lt;span itemprop="price"&gt;29.99&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- JSON-LD (Google preferred) --&gt;
+&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "My Article",
+  "author": { "@type": "Person", "name": "Ali Ahmed" },
+  "datePublished": "2025-01-01"
+}
+&lt;/script&gt;</code>
+      <p>JSON-LD is preferred because it's separate from HTML, easier to maintain, and fully supported by Google.</p>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">108.</span>
+      <span class="q-text">What is the CSS overflow-clip-margin property?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><code class="tag-inline">overflow-clip-margin</code> allows content clipped by <code class="tag-inline">overflow: clip</code> to extend a specified distance beyond the element's boundary before being clipped. Useful for focus rings and box-shadows that need to extend outside a clipped container.</p>
+      <code>.container {
+  overflow: clip;
+  overflow-clip-margin: 8px; /* allow 8px bleed */
+}
+
+/* Use case: focus styles on items in a clipped scroll container */
+.scroll-list {
+  overflow: clip;
+  overflow-clip-margin: 4px; /* space for focus ring */
+}
+
+.scroll-list:focus-within {
+  /* focus ring shows even in clipped container */
+}</code>
+    </div>
+  </div>
+
+  <div class="qa-item css-q" data-type="css" data-diff="medium">
+    <div class="qa-question">
+      <span class="q-num">109.</span>
+      <span class="q-text">What are CSS print styles and how do you optimize for print?</span>
+      <span class="diff diff-medium">medium</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <code>/* In CSS file */
+@media print {
+  /* Hide navigation, ads, interactive elements */
+  nav, aside, .ads, button { display: none; }
+  
+  /* Ensure good contrast (black on white) */
+  body { color: #000; background: #fff; }
+  
+  /* Show link URLs */
+  a[href]::after { content: " (" attr(href) ")"; }
+  
+  /* Control page breaks */
+  h2 { break-before: page; }
+  figure { break-inside: avoid; }
+  
+  /* Size */
+  @page {
+    margin: 2cm;
+    size: A4;
+  }
+}
+
+/* Or a separate file */
+&lt;link rel="stylesheet" href="print.css" media="print"&gt;</code>
+    </div>
+  </div>
+
+  <div class="qa-item html-q" data-type="html" data-diff="hard">
+    <div class="qa-question">
+      <span class="q-num">110.</span>
+      <span class="q-text">What are Service Workers and how do they relate to progressive web apps?</span>
+      <span class="diff diff-hard">hard</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="qa-answer">
+      <p><span class="highlight">Service Workers</span> are JavaScript files that run in a background thread, separate from the page. They intercept network requests, enabling offline functionality, push notifications, and background sync — core to <span class="highlight">Progressive Web Apps (PWA)</span>.</p>
+      <code>// Register service worker (in main JS)
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js');
+}
+
+// sw.js — service worker file
+const CACHE = 'v1';
+
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open(CACHE).then(cache =>
+      cache.addAll(['/', '/style.css', '/app.js'])
+    )
+  );
+});
+
+self.addEventListener('fetch', e => {
+  e.respondWith(
+    caches.match(e.request).then(cached =>
+      cached || fetch(e.request)  // cache-first strategy
+    )
+  );
+});</code>
+      <p>PWA requirements: service worker + HTTPS + web app manifest (<code class="tag-inline">manifest.json</code>) + responsive design.</p>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  <div>HTML &amp; CSS Interview Questions · 110 Questions · 10 Categories</div>
+  <div style="margin-top:0.5rem; color: #555;">Click any question to reveal the answer · Filter by topic or difficulty</div>
+</footer>
+
+<script>
+  // Toggle answers
+  document.querySelectorAll('.qa-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.qa-item');
+      item.classList.toggle('open');
+      if (item.classList.contains('open')) {
+        item.classList.add('answered');
+        updateAnswered();
+      }
+    });
+  });
+
+  function updateAnswered() {
+    const count = document.querySelectorAll('.qa-item.answered').length;
+    document.getElementById('answeredCount').textContent = count;
+  }
+
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      applyFilter(filter);
+    });
+  });
+
+  function applyFilter(filter) {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('.qa-item').forEach(item => {
+      let show = true;
+      if (filter === 'html' && item.dataset.type !== 'html') show = false;
+      if (filter === 'css'  && item.dataset.type !== 'css')  show = false;
+      if (filter === 'easy'   && item.dataset.diff !== 'easy')   show = false;
+      if (filter === 'medium' && item.dataset.diff !== 'medium') show = false;
+      if (filter === 'hard'   && item.dataset.diff !== 'hard')   show = false;
+      if (search && !item.querySelector('.q-text').textContent.toLowerCase().includes(search)) show = false;
+      item.classList.toggle('hidden', !show);
+    });
+    updateVisible();
+  }
+
+  // Search
+  document.getElementById('searchInput').addEventListener('input', () => {
+    const active = document.querySelector('.filter-btn.active').dataset.filter;
+    applyFilter(active);
+  });
+
+  function updateVisible() {
+    const visible = document.querySelectorAll('.qa-item:not(.hidden)').length;
+    document.getElementById('totalCount').textContent = visible;
+  }
+
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / height) * 100;
+    document.getElementById('progressBar').style.width = progress + '%';
+  });
+</script>
+</body>
+</html>
